@@ -29,6 +29,7 @@
         <a href="{{ url_for('playlists/index.html') }}" {% if active_nav == 'playlists' %}aria-current="page"{% endif %}>Playlists</a>
         <a href="{{ url_for('references/index.html') }}" {% if active_nav == 'references' %}aria-current="page"{% endif %}>References</a>
         <a href="{{ url_for('search/index.html') }}" {% if active_nav == 'search' %}aria-current="page"{% endif %}>Search</a>
+        <a href="{{ url_for('tools/command-generator/index.html') }}" {% if active_nav == 'tools' %}aria-current="page"{% endif %}>Tools</a>
       </nav>
 
       <div class="header-actions">
@@ -50,8 +51,10 @@
         <a href="{{ url_for('playlists/index.html') }}">Playlists</a>
         <a href="{{ url_for('references/index.html') }}">References</a>
         <a href="{{ url_for('search/index.html') }}">Search</a>
+        <a href="{{ url_for('tools/command-generator/index.html') }}">Command Generator</a>
       </div>
     </div>
   </footer>
+  {% block scripts %}{% endblock %}
 </body>
 </html>

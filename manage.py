@@ -442,6 +442,17 @@ def build_site() -> None:
         search_items=build_search_items(playlists, references, search_output, output_root),
     )
     render_page(
+        environment,
+        "command_generator.html",
+        output_root / "tools/command-generator/index.html",
+        output_root,
+        common,
+        page_title="Command Generator",
+        meta_description="Generate ready-to-run commands for playlists, video notes, references, builds, validation, and local previews.",
+        active_nav="tools",
+    )
+
+    render_page(
         environment, "404.html", output_root / "404.html", output_root, common,
         page_title="Page not found",
         meta_description="The requested page could not be found.",

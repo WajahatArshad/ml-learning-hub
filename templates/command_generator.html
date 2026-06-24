@@ -1,0 +1,732 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-hero command-hero">
+  <div class="shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{ url_for('index.html') }}">Home</a>
+      <span>›</span>
+      <span>Command Generator</span>
+    </nav>
+
+    <p class="eyebrow">Content automation</p>
+    <h1>Command Generator</h1>
+    <p class="lead">
+      Fill in the form and copy a ready-to-run command for adding playlists,
+      video notes, reference pages, or managing the generated website.
+    </p>
+  </div>
+</section>
+
+<section class="section command-section">
+  <div class="shell command-layout">
+    <form class="panel command-form" data-command-form novalidate>
+      <div class="form-heading">
+        <div>
+          <p class="eyebrow">Step 1</p>
+          <h2>Choose an action</h2>
+        </div>
+        <button class="button button-secondary" type="reset" data-reset-form>
+          Reset
+        </button>
+      </div>
+
+      <div class="field-group">
+        <label for="command-type">Command type</label>
+        <select id="command-type" name="commandType" data-command-type>
+          <option value="new-video">Add a new video</option>
+          <option value="new-playlist">Add a new playlist</option>
+          <option value="new-reference">Add a new reference</option>
+          <option value="build">Build the website</option>
+          <option value="validate">Validate the project</option>
+          <option value="serve">Serve locally</option>
+        </select>
+        <small>Select the task you want the project CLI to perform.</small>
+      </div>
+
+      <div class="dynamic-fields" data-fields="new-video">
+        <div class="form-section-title">
+          <p class="eyebrow">Video details</p>
+          <h3>Create a Markdown lecture file</h3>
+        </div>
+
+        <div class="form-grid">
+          <div class="field-group">
+            <label for="video-playlist">Playlist slug <span aria-hidden="true">*</span></label>
+            <input
+              id="video-playlist"
+              name="videoPlaylist"
+              list="playlist-slugs"
+              placeholder="machine-learning-concepts"
+              value="{{ playlists[0].slug if playlists else '' }}"
+              required
+            >
+            <datalist id="playlist-slugs">
+              {% for playlist in playlists %}
+              <option value="{{ playlist.slug }}">{{ playlist.title }}</option>
+              {% endfor %}
+            </datalist>
+            <small>Use the playlist folder name.</small>
+          </div>
+
+          <div class="field-group">
+            <label for="video-number">Video number <span aria-hidden="true">*</span></label>
+            <input
+              id="video-number"
+              name="videoNumber"
+              type="number"
+              min="1"
+              step="1"
+              value="3"
+              required
+            >
+          </div>
+
+          <div class="field-group form-grid-full">
+            <label for="video-title">Video title <span aria-hidden="true">*</span></label>
+            <input
+              id="video-title"
+              name="videoTitle"
+              placeholder="Train, Validation, and Test Split"
+              required
+            >
+          </div>
+
+          <div class="field-group form-grid-full">
+            <label for="video-description">Short description <span aria-hidden="true">*</span></label>
+            <textarea
+              id="video-description"
+              name="videoDescription"
+              rows="3"
+              placeholder="Learn how datasets are divided for training and fair model evaluation."
+              required
+            ></textarea>
+          </div>
+
+          <div class="field-group">
+            <label for="video-slug">Custom slug</label>
+            <input
+              id="video-slug"
+              name="videoSlug"
+              placeholder="train-validation-test-split"
+            >
+            <small>Optional. It is generated from the title when left blank.</small>
+          </div>
+
+          <div class="field-group">
+            <label for="youtube-url">YouTube URL</label>
+            <input
+              id="youtube-url"
+              name="youtubeUrl"
+              type="url"
+              placeholder="https://www.youtube.com/watch?v=..."
+            >
+          </div>
+
+          <div class="field-group form-grid-full">
+            <label for="video-tags">Tags</label>
+            <input
+              id="video-tags"
+              name="videoTags"
+              placeholder="Training, Validation, Testing, Evaluation"
+            >
+            <small>Separate tags with commas.</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="dynamic-fields" data-fields="new-playlist" hidden>
+        <div class="form-section-title">
+          <p class="eyebrow">Playlist details</p>
+          <h3>Create a new playlist folder</h3>
+        </div>
+
+        <div class="form-grid">
+          <div class="field-group form-grid-full">
+            <label for="playlist-title">Playlist title <span aria-hidden="true">*</span></label>
+            <input
+              id="playlist-title"
+              name="playlistTitle"
+              placeholder="NumPy"
+              required
+            >
+          </div>
+
+          <div class="field-group form-grid-full">
+            <label for="playlist-description">Description <span aria-hidden="true">*</span></label>
+            <textarea
+              id="playlist-description"
+              name="playlistDescription"
+              rows="3"
+              placeholder="Arrays, indexing, broadcasting, and numerical computing."
+              required
+            ></textarea>
+          </div>
+
+          <div class="field-group">
+            <label for="playlist-order">Playlist order <span aria-hidden="true">*</span></label>
+            <input
+              id="playlist-order"
+              name="playlistOrder"
+              type="number"
+              min="1"
+              step="1"
+              value="{{ (playlists | length) + 1 }}"
+              required
+            >
+          </div>
+
+          <div class="field-group">
+            <label for="playlist-icon">Short icon</label>
+            <input
+              id="playlist-icon"
+              name="playlistIcon"
+              maxlength="4"
+              placeholder="NP"
+            >
+          </div>
+
+          <div class="field-group">
+            <label for="playlist-slug">Custom slug</label>
+            <input
+              id="playlist-slug"
+              name="playlistSlug"
+              placeholder="numpy"
+            >
+          </div>
+
+          <div class="field-group">
+            <label for="playlist-source-name">Source name</label>
+            <input
+              id="playlist-source-name"
+              name="playlistSourceName"
+              placeholder="CampusX"
+            >
+          </div>
+
+          <div class="field-group form-grid-full">
+            <label for="playlist-source-url">Source URL</label>
+            <input
+              id="playlist-source-url"
+              name="playlistSourceUrl"
+              type="url"
+              placeholder="https://www.youtube.com/playlist?list=..."
+            >
+          </div>
+
+          <div class="field-group form-grid-full">
+            <label for="playlist-tags">Tags</label>
+            <input
+              id="playlist-tags"
+              name="playlistTags"
+              placeholder="Arrays, Numerical Python, Foundations"
+            >
+            <small>Separate tags with commas.</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="dynamic-fields" data-fields="new-reference" hidden>
+        <div class="form-section-title">
+          <p class="eyebrow">Reference details</p>
+          <h3>Create a reusable reference page</h3>
+        </div>
+
+        <div class="form-grid">
+          <div class="field-group form-grid-full">
+            <label for="reference-title">Reference title <span aria-hidden="true">*</span></label>
+            <input
+              id="reference-title"
+              name="referenceTitle"
+              placeholder="Classification Metrics"
+              required
+            >
+          </div>
+
+          <div class="field-group form-grid-full">
+            <label for="reference-description">Description <span aria-hidden="true">*</span></label>
+            <textarea
+              id="reference-description"
+              name="referenceDescription"
+              rows="3"
+              placeholder="Accuracy, precision, recall, F1 score, and confusion matrix."
+              required
+            ></textarea>
+          </div>
+
+          <div class="field-group">
+            <label for="reference-category">Category <span aria-hidden="true">*</span></label>
+            <input
+              id="reference-category"
+              name="referenceCategory"
+              placeholder="Cheat Sheet"
+              required
+            >
+          </div>
+
+          <div class="field-group">
+            <label for="reference-order">Display order <span aria-hidden="true">*</span></label>
+            <input
+              id="reference-order"
+              name="referenceOrder"
+              type="number"
+              min="1"
+              step="1"
+              value="{{ (references | length) + 1 }}"
+              required
+            >
+          </div>
+
+          <div class="field-group">
+            <label for="reference-slug">Custom slug</label>
+            <input
+              id="reference-slug"
+              name="referenceSlug"
+              placeholder="classification-metrics"
+            >
+          </div>
+
+          <div class="field-group">
+            <label for="reference-tags">Tags</label>
+            <input
+              id="reference-tags"
+              name="referenceTags"
+              placeholder="Classification, Metrics, Revision"
+            >
+          </div>
+        </div>
+      </div>
+
+      <div class="dynamic-fields" data-fields="build" hidden>
+        <div class="form-notice">
+          <strong>Build the complete static website.</strong>
+          <p>
+            This validates the source content and generates the deployable HTML
+            files inside <code>docs/</code>.
+          </p>
+        </div>
+      </div>
+
+      <div class="dynamic-fields" data-fields="validate" hidden>
+        <div class="form-notice">
+          <strong>Validate source content and generated links.</strong>
+          <p>
+            Use this before committing or deploying the project.
+          </p>
+        </div>
+      </div>
+
+      <div class="dynamic-fields" data-fields="serve" hidden>
+        <div class="form-section-title">
+          <p class="eyebrow">Local server</p>
+          <h3>Preview the generated website</h3>
+        </div>
+
+        <div class="form-grid">
+          <div class="field-group">
+            <label for="serve-host">Host</label>
+            <input
+              id="serve-host"
+              name="serveHost"
+              value="127.0.0.1"
+              placeholder="127.0.0.1"
+            >
+          </div>
+
+          <div class="field-group">
+            <label for="serve-port">Port</label>
+            <input
+              id="serve-port"
+              name="servePort"
+              type="number"
+              min="1"
+              max="65535"
+              value="8000"
+            >
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section-title output-options-title">
+        <p class="eyebrow">Step 2</p>
+        <h3>Choose your terminal</h3>
+      </div>
+
+      <fieldset class="terminal-options">
+        <legend class="sr-only">Terminal format</legend>
+
+        <label>
+          <input type="radio" name="terminal" value="powershell" checked>
+          <span>
+            <strong>PowerShell</strong>
+            <small>Recommended for your Windows project</small>
+          </span>
+        </label>
+
+        <label>
+          <input type="radio" name="terminal" value="bash">
+          <span>
+            <strong>Bash</strong>
+            <small>macOS, Linux, or Git Bash</small>
+          </span>
+        </label>
+
+        <label>
+          <input type="radio" name="terminal" value="single">
+          <span>
+            <strong>Single line</strong>
+            <small>Easy to paste anywhere</small>
+          </span>
+        </label>
+      </fieldset>
+    </form>
+
+    <aside class="command-output-column">
+      <div class="panel command-output-card">
+        <div class="output-header">
+          <div>
+            <p class="eyebrow">Generated command</p>
+            <h2>Ready to copy</h2>
+          </div>
+
+          <button class="button button-primary" type="button" data-copy-command>
+            Copy command
+          </button>
+        </div>
+
+        <div class="validation-message" data-validation-message aria-live="polite"></div>
+
+        <pre class="command-preview"><code data-command-output></code></pre>
+
+        <div class="output-actions">
+          <button class="button button-secondary" type="button" data-copy-workflow>
+            Copy full workflow
+          </button>
+        </div>
+
+        <div class="workflow-preview">
+          <p class="eyebrow">Recommended next steps</p>
+          <pre><code data-workflow-output></code></pre>
+        </div>
+      </div>
+
+      <div class="panel command-help">
+        <p class="eyebrow">How it works</p>
+        <h3>Run commands from the project root</h3>
+        <ol>
+          <li>Fill in the fields.</li>
+          <li>Copy the generated command.</li>
+          <li>Open a terminal inside the project folder.</li>
+          <li>Paste and run the command.</li>
+          <li>Edit the generated Markdown file.</li>
+          <li>Build, validate, and preview the site.</li>
+        </ol>
+
+        <div class="help-note">
+          This page creates commands only. Browsers cannot directly execute
+          local Python commands for security reasons.
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  const form = document.querySelector("[data-command-form]");
+  if (!form) return;
+
+  const typeSelect = form.querySelector("[data-command-type]");
+  const fieldSections = Array.from(form.querySelectorAll("[data-fields]"));
+  const commandOutput = document.querySelector("[data-command-output]");
+  const workflowOutput = document.querySelector("[data-workflow-output]");
+  const validationMessage = document.querySelector("[data-validation-message]");
+  const copyCommandButton = document.querySelector("[data-copy-command]");
+  const copyWorkflowButton = document.querySelector("[data-copy-workflow]");
+
+  const requiredFields = {
+    "new-video": [
+      ["videoPlaylist", "Playlist slug"],
+      ["videoNumber", "Video number"],
+      ["videoTitle", "Video title"],
+      ["videoDescription", "Short description"]
+    ],
+    "new-playlist": [
+      ["playlistTitle", "Playlist title"],
+      ["playlistDescription", "Description"],
+      ["playlistOrder", "Playlist order"]
+    ],
+    "new-reference": [
+      ["referenceTitle", "Reference title"],
+      ["referenceDescription", "Description"],
+      ["referenceCategory", "Category"],
+      ["referenceOrder", "Display order"]
+    ],
+    "build": [],
+    "validate": [],
+    "serve": []
+  };
+
+  function value(name) {
+    const field = form.elements.namedItem(name);
+    return field ? String(field.value || "").trim() : "";
+  }
+
+  function selectedTerminal() {
+    const checked = form.querySelector('input[name="terminal"]:checked');
+    return checked ? checked.value : "powershell";
+  }
+
+  function splitTags(raw) {
+    return raw
+      .split(",")
+      .map((tag) => tag.trim())
+      .filter(Boolean);
+  }
+
+  function quotePowerShell(raw) {
+    return "'" + String(raw).replaceAll("'", "''") + "'";
+  }
+
+  function quoteBash(raw) {
+    return "'" + String(raw).replaceAll("'", "'\\''") + "'";
+  }
+
+  function quoteSingle(raw) {
+    return quotePowerShell(raw);
+  }
+
+  function quote(raw, terminal) {
+    if (terminal === "bash") return quoteBash(raw);
+    if (terminal === "single") return quoteSingle(raw);
+    return quotePowerShell(raw);
+  }
+
+  function addOption(parts, flag, raw, terminal, options = {}) {
+    if (!raw && !options.allowEmpty) return;
+    parts.push({ flag, value: raw, multiple: options.multiple || false });
+  }
+
+  function buildParts(type, terminal) {
+    const parts = [];
+
+    if (type === "new-video") {
+      parts.push({ command: "python manage.py new-video" });
+      addOption(parts, "--playlist", value("videoPlaylist"), terminal);
+      addOption(parts, "--number", value("videoNumber"), terminal, { numeric: true });
+      addOption(parts, "--title", value("videoTitle"), terminal);
+      addOption(parts, "--description", value("videoDescription"), terminal);
+      addOption(parts, "--slug", value("videoSlug"), terminal);
+      addOption(parts, "--youtube-url", value("youtubeUrl"), terminal);
+
+      const tags = splitTags(value("videoTags"));
+      if (tags.length) {
+        parts.push({ flag: "--tags", values: tags, multiple: true });
+      }
+    }
+
+    if (type === "new-playlist") {
+      parts.push({ command: "python manage.py new-playlist" });
+      addOption(parts, "--title", value("playlistTitle"), terminal);
+      addOption(parts, "--description", value("playlistDescription"), terminal);
+      addOption(parts, "--order", value("playlistOrder"), terminal, { numeric: true });
+      addOption(parts, "--slug", value("playlistSlug"), terminal);
+      addOption(parts, "--icon", value("playlistIcon"), terminal);
+      addOption(parts, "--source-name", value("playlistSourceName"), terminal);
+      addOption(parts, "--source-url", value("playlistSourceUrl"), terminal);
+
+      const tags = splitTags(value("playlistTags"));
+      if (tags.length) {
+        parts.push({ flag: "--tags", values: tags, multiple: true });
+      }
+    }
+
+    if (type === "new-reference") {
+      parts.push({ command: "python manage.py new-reference" });
+      addOption(parts, "--title", value("referenceTitle"), terminal);
+      addOption(parts, "--description", value("referenceDescription"), terminal);
+      addOption(parts, "--category", value("referenceCategory"), terminal);
+      addOption(parts, "--order", value("referenceOrder"), terminal, { numeric: true });
+      addOption(parts, "--slug", value("referenceSlug"), terminal);
+
+      const tags = splitTags(value("referenceTags"));
+      if (tags.length) {
+        parts.push({ flag: "--tags", values: tags, multiple: true });
+      }
+    }
+
+    if (type === "build") {
+      parts.push({ command: "python manage.py build" });
+    }
+
+    if (type === "validate") {
+      parts.push({ command: "python manage.py validate" });
+    }
+
+    if (type === "serve") {
+      parts.push({ command: "python manage.py serve" });
+      const host = value("serveHost");
+      const port = value("servePort");
+
+      if (host && host !== "127.0.0.1") {
+        addOption(parts, "--host", host, terminal);
+      }
+      if (port && port !== "8000") {
+        addOption(parts, "--port", port, terminal, { numeric: true });
+      }
+    }
+
+    return parts;
+  }
+
+  function optionText(part, terminal) {
+    if (part.command) return part.command;
+
+    if (part.multiple) {
+      return part.flag + " " + part.values.map((item) => quote(item, terminal)).join(" ");
+    }
+
+    const numericFlags = new Set(["--number", "--order", "--port"]);
+    const renderedValue = numericFlags.has(part.flag)
+      ? part.value
+      : quote(part.value, terminal);
+
+    return part.flag + " " + renderedValue;
+  }
+
+  function formatCommand(parts, terminal) {
+    if (!parts.length) return "";
+
+    if (terminal === "single") {
+      return parts.map((part) => optionText(part, terminal)).join(" ");
+    }
+
+    const continuation = terminal === "powershell" ? " `" : " \\";
+    const [first, ...rest] = parts;
+
+    if (!rest.length) return optionText(first, terminal);
+
+    return [
+      optionText(first, terminal) + continuation,
+      ...rest.map((part, index) => {
+        const isLast = index === rest.length - 1;
+        return "  " + optionText(part, terminal) + (isLast ? "" : continuation);
+      })
+    ].join("\n");
+  }
+
+  function validate(type) {
+    const missing = (requiredFields[type] || [])
+      .filter(([name]) => !value(name))
+      .map(([, label]) => label);
+
+    if (missing.length) {
+      validationMessage.className = "validation-message error";
+      validationMessage.textContent =
+        "Complete the required fields: " + missing.join(", ") + ".";
+      return false;
+    }
+
+    validationMessage.className = "validation-message success";
+    validationMessage.textContent = "The command is ready to copy.";
+    return true;
+  }
+
+  function workflowFor(type, terminal, command) {
+    const commands = [command];
+
+    if (["new-video", "new-playlist", "new-reference"].includes(type)) {
+      commands.push("python manage.py build");
+      commands.push("python manage.py validate");
+      commands.push("python manage.py serve");
+    }
+
+    if (type === "build") {
+      commands.push("python manage.py validate");
+      commands.push("python manage.py serve");
+    }
+
+    if (type === "validate") {
+      commands.push("python manage.py serve");
+    }
+
+    if (terminal === "powershell") {
+      return commands.join("\n\n");
+    }
+
+    return commands.join("\n\n");
+  }
+
+  function updateVisibleFields() {
+    const type = typeSelect.value;
+
+    fieldSections.forEach((section) => {
+      const visible = section.dataset.fields === type;
+      section.hidden = !visible;
+
+      section.querySelectorAll("[required]").forEach((field) => {
+        field.disabled = !visible;
+      });
+    });
+  }
+
+  function render() {
+    updateVisibleFields();
+
+    const type = typeSelect.value;
+    const terminal = selectedTerminal();
+    const parts = buildParts(type, terminal);
+    const command = formatCommand(parts, terminal);
+
+    validate(type);
+    commandOutput.textContent = command;
+    workflowOutput.textContent = workflowFor(type, terminal, command);
+  }
+
+  async function copyText(text, button, defaultLabel) {
+    if (!text.trim()) return;
+
+    try {
+      await navigator.clipboard.writeText(text);
+      button.textContent = "Copied";
+      window.setTimeout(() => {
+        button.textContent = defaultLabel;
+      }, 1500);
+    } catch (_error) {
+      const temporary = document.createElement("textarea");
+      temporary.value = text;
+      temporary.setAttribute("readonly", "");
+      temporary.style.position = "fixed";
+      temporary.style.opacity = "0";
+      document.body.appendChild(temporary);
+      temporary.select();
+      document.execCommand("copy");
+      temporary.remove();
+
+      button.textContent = "Copied";
+      window.setTimeout(() => {
+        button.textContent = defaultLabel;
+      }, 1500);
+    }
+  }
+
+  form.addEventListener("input", render);
+  form.addEventListener("change", render);
+  form.addEventListener("reset", () => {
+    window.setTimeout(render, 0);
+  });
+
+  copyCommandButton.addEventListener("click", () => {
+    copyText(commandOutput.textContent, copyCommandButton, "Copy command");
+  });
+
+  copyWorkflowButton.addEventListener("click", () => {
+    copyText(workflowOutput.textContent, copyWorkflowButton, "Copy full workflow");
+  });
+
+  render();
+})();
+</script>
+{% endblock %}

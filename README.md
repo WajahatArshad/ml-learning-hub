@@ -83,3 +83,27 @@ Read [`CONTENT_GUIDE.md`](CONTENT_GUIDE.md).
 Edit files in `content/`, `templates/`, or `static/`.
 
 Do not manually edit `docs/`; it is replaced on every build.
+
+
+## Browser command generator
+
+After building the site, open:
+
+```text
+docs/tools/command-generator/index.html
+```
+
+Or while serving locally:
+
+```text
+http://127.0.0.1:8000/tools/command-generator/
+```
+
+The form generates PowerShell, Bash, or single-line commands for:
+
+- New playlists
+- New videos
+- New references
+- Building
+- Validation
+- Local preview

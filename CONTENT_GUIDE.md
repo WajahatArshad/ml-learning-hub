@@ -1,3 +1,20 @@
+## Use the visual command generator
+
+Run the website locally:
+
+```bash
+python manage.py build
+python manage.py serve
+```
+
+Open:
+
+```text
+http://127.0.0.1:8000/tools/command-generator/
+```
+
+Fill in the form, select PowerShell, Bash, or single-line output, and copy the generated command.
+
 # Content Management Guide
 
 The source content is Markdown. The build script generates all HTML pages and links.
@@ -5,7 +22,12 @@ The source content is Markdown. The build script generates all HTML pages and li
 ## Add a new video
 
 ```bash
-python manage.py new-video   --playlist machine-learning-concepts   --number 3   --title "Train, Validation, and Test Split"   --description "Learn how datasets are split for training and fair evaluation."   --tags Training Validation Testing Evaluation
+python manage.py new-video `
+  --playlist 'machine-learning-concepts' `
+  --number 3 `
+  --title 'Train, Validation, and Test Split' `
+  --description 'Learn how datasets are divided for training and evaluation.' `
+  --tags 'Training' 'Validation' 'Testing'
 ```
 
 This creates:
