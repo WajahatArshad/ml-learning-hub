@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero"><div class="shell">
+  <p class="eyebrow">Find anything</p><h1>Search the learning hub</h1>
+  <p class="lead">Search playlists, lecture notes, concepts, tags, and references.</p>
+  <div class="search-box"><input type="search" data-global-search placeholder="Search bias, NumPy, PCA, roadmap..." autofocus><span>⌕</span></div>
+</div></section>
+<section class="section"><div class="shell">
+  <p class="search-summary" data-search-summary>Start typing to search {{ search_items | length }} indexed items.</p>
+  <div class="search-results" data-search-results></div>
+</div></section>
+<script type="application/json" id="search-index">{{ search_items | tojson }}</script>
+{% endblock %}

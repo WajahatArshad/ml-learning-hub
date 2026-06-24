@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="[&#39;Understand underfitting&#39;, &#39;overfitting&#39;, &#39;model complexity&#39;, &#39;and generalization.&#39;]">
+  <meta name="color-scheme" content="light dark">
+  <title>Bias–Variance Trade-off | ML Learning Hub</title>
+  <link rel="stylesheet" href="../../../assets/css/styles.css">
+  <script src="../../../assets/js/app.js" defer></script>
+</head>
+<body>
+  <div class="reading-progress" data-reading-progress aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../../../index.html">
+        <span class="brand-mark">ML</span>
+        <span>
+          <strong>ML Learning Hub</strong>
+          <small>Personal learning system</small>
+        </span>
+      </a>
+
+      <button class="mobile-menu-button icon-button" type="button" data-mobile-menu aria-label="Open navigation">☰</button>
+
+      <nav class="main-nav" data-main-nav aria-label="Main navigation">
+        <a href="../../../index.html" >Home</a>
+        <a href="../../index.html" aria-current="page">Playlists</a>
+        <a href="../../../references/index.html" >References</a>
+        <a href="../../../search/index.html" >Search</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="icon-button" href="../../../search/index.html" aria-label="Search notes">⌕</a>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle theme">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main><section class="article-shell"><div class="shell article-layout">
+  <article class="article-card panel">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../index.html">Home</a><span>›</span>
+      <a href="../index.html">Machine Learning Concepts</a><span>›</span>
+      <span>Video 01</span>
+    </nav>
+
+    <header class="article-header">
+      <p class="eyebrow">Video 01 · Machine Learning Concepts</p>
+      <h1>Bias–Variance Trade-off</h1><p class="lead">[&#39;Understand underfitting&#39;, &#39;overfitting&#39;, &#39;model complexity&#39;, &#39;and generalization.&#39;]</p>
+      <div class="article-meta">
+        <label class="completion-control prominent"><input type="checkbox" data-progress-key="playlist:machine-learning-concepts:video:001"><span>Mark as completed</span></label>
+      </div>
+      <div class="tag-row"><span class="tag">Bias</span><span class="tag">Variance</span><span class="tag">Overfitting</span><span class="tag">Underfitting</span><span class="tag">Generalization</span></div>
+    </header>
+
+    <div class="prose"><p>The <strong>bias–variance trade-off</strong> explains why a model can perform well on its training data but poorly on new data—or be too simple to learn the training pattern in the first place.</p>
+<blockquote>
+<p><strong>Main idea:</strong> A useful model must be complex enough to learn meaningful patterns, but not so complex that it memorizes noise.</p>
+</blockquote>
+<h2 id="what-is-bias">What is bias?</h2>
+<p><strong>Bias</strong> is error caused by assumptions that are too simple. A high-bias model cannot capture the real relationship in the data.</p>
+<ul>
+<li>Training error is usually high.</li>
+<li>Validation or test error is also high.</li>
+<li>The model is too simple for the problem.</li>
+<li>This behavior is called <strong>underfitting</strong>.</li>
+</ul>
+<h2 id="what-is-variance">What is variance?</h2>
+<p><strong>Variance</strong> describes how much a model changes when trained on a different sample of data. A high-variance model learns details and noise that do not generalize.</p>
+<ul>
+<li>Training error is very low.</li>
+<li>Validation or test error is much higher.</li>
+<li>The model is too sensitive to the training data.</li>
+<li>This behavior is called <strong>overfitting</strong>.</li>
+</ul>
+<h2 id="underfitting-versus-overfitting">Underfitting versus overfitting</h2>
+<table>
+<thead>
+<tr>
+  <th>Behavior</th>
+  <th>Bias</th>
+  <th>Variance</th>
+  <th>Training error</th>
+  <th>Test error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Underfitting</td>
+  <td>High</td>
+  <td>Low</td>
+  <td>High</td>
+  <td>High</td>
+</tr>
+<tr>
+  <td>Good generalization</td>
+  <td>Balanced</td>
+  <td>Balanced</td>
+  <td>Reasonably low</td>
+  <td>Reasonably low</td>
+</tr>
+<tr>
+  <td>Overfitting</td>
+  <td>Low</td>
+  <td>High</td>
+  <td>Very low</td>
+  <td>High</td>
+</tr>
+</tbody>
+</table>
+<h2 id="simple-example">Simple example</h2>
+<p>Imagine fitting a curve to predict exam scores from study time:</p>
+<ul>
+<li>A straight line may miss an important curved pattern: <strong>high bias</strong>.</li>
+<li>A highly irregular curve may pass through every training point: <strong>high variance</strong>.</li>
+<li>A moderate curve may capture the pattern while ignoring random noise.</li>
+</ul>
+<h2 id="how-to-diagnose-the-problem">How to diagnose the problem</h2>
+<pre><code class="language-text">Underfitting = training error high + validation error high
+Overfitting  = training error low  + validation error much higher
+</code></pre>
+<h2 id="how-to-reduce-underfitting">How to reduce underfitting</h2>
+<ul>
+<li>Use a more expressive model.</li>
+<li>Add useful features.</li>
+<li>Reduce excessive regularization.</li>
+<li>Train longer when optimization has not converged.</li>
+</ul>
+<h2 id="how-to-reduce-overfitting">How to reduce overfitting</h2>
+<ul>
+<li>Collect more representative training data.</li>
+<li>Remove irrelevant or noisy features.</li>
+<li>Use regularization.</li>
+<li>Reduce model complexity.</li>
+<li>Use cross-validation for model selection.</li>
+<li>Use early stopping for iterative models.</li>
+</ul>
+<blockquote>
+<p><strong>Remember:</strong> A low training error does not prove that a model is good. The real goal is strong performance on unseen data.</p>
+</blockquote>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>High bias is associated with underfitting.</li>
+<li>High variance is associated with overfitting.</li>
+<li>Increasing complexity often lowers bias but may increase variance.</li>
+<li>Validation data helps estimate generalization performance.</li>
+</ul>
+<h2 id="quick-revision">Quick revision</h2>
+<h3 id="what-does-high-training-error-and-high-test-error-usually-indicate">What does high training error and high test error usually indicate?</h3>
+<p>Underfitting, commonly associated with high bias.</p>
+<h3 id="what-does-very-low-training-error-but-high-test-error-indicate">What does very low training error but high test error indicate?</h3>
+<p>Overfitting, commonly associated with high variance.</p>
+<h3 id="does-the-most-complex-model-always-perform-best">Does the most complex model always perform best?</h3>
+<p>No. Excessive complexity can cause the model to memorize noise.</p>
+</div>
+
+    <nav class="lesson-navigation" aria-label="Lesson navigation">
+      <a href="../index.html"><small>Playlist</small><strong>← All videos</strong></a>
+      <a class="next" href="../002-curse-of-dimensionality/index.html"><small>Next</small><strong>Curse of Dimensionality →</strong></a>
+    </nav>
+  </article>
+
+  <aside class="article-sidebar">
+    <div class="panel sidebar-panel"><p class="eyebrow">On this page</p><nav class="toc"><ul>
+<li><a href="#what-is-bias">What is bias?</a></li>
+<li><a href="#what-is-variance">What is variance?</a></li>
+<li><a href="#underfitting-versus-overfitting">Underfitting versus overfitting</a></li>
+<li><a href="#simple-example">Simple example</a></li>
+<li><a href="#how-to-diagnose-the-problem">How to diagnose the problem</a></li>
+<li><a href="#how-to-reduce-underfitting">How to reduce underfitting</a></li>
+<li><a href="#how-to-reduce-overfitting">How to reduce overfitting</a></li>
+<li><a href="#key-takeaways">Key takeaways</a></li>
+<li><a href="#quick-revision">Quick revision</a></li>
+<ul>
+<li><a href="#what-does-high-training-error-and-high-test-error-usually-indicate">What does high training error and high test error usually indicate?</a></li>
+<li><a href="#what-does-very-low-training-error-but-high-test-error-indicate">What does very low training error but high test error indicate?</a></li>
+<li><a href="#does-the-most-complex-model-always-perform-best">Does the most complex model always perform best?</a></li>
+</ul>
+</ul></nav></div>
+    <div class="panel sidebar-panel">
+      <p class="eyebrow">Playlist progress</p>
+      <div data-playlist-progress data-progress-keys='["playlist:machine-learning-concepts:video:001", "playlist:machine-learning-concepts:video:002"]'>
+        <strong class="sidebar-progress" data-progress-percent>0%</strong>
+        <p data-progress-label>0 / 2 completed</p>
+        <div class="progress-track"><div class="progress-fill" data-progress-fill></div></div>
+      </div>
+    </div>
+  </aside>
+</div></section>
+</main>
+
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div>
+        <strong>ML Learning Hub</strong>
+        <p>A personal AI and machine-learning knowledge base with playlists, lecture notes, revision points, references, and progress tracking.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../../index.html">Playlists</a>
+        <a href="../../../references/index.html">References</a>
+        <a href="../../../search/index.html">Search</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

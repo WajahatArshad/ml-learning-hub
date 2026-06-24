@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="article-shell"><div class="shell article-layout">
+  <article class="article-card panel">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{ url_for('index.html') }}">Home</a><span>›</span>
+      <a href="{{ url_for('references/index.html') }}">References</a><span>›</span><span>{{ reference.title }}</span>
+    </nav>
+    <header class="article-header">
+      <p class="eyebrow">{{ reference.category }}</p><h1>{{ reference.title }}</h1>
+      <p class="lead">{{ reference.description }}</p>
+      <div class="tag-row">{% for tag in reference.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</div>
+    </header>
+    <div class="prose">{{ reference.html | safe }}</div>
+  </article>
+  <aside class="article-sidebar"><div class="panel sidebar-panel"><p class="eyebrow">On this page</p><nav class="toc">{{ reference.toc | safe }}</nav></div></aside>
+</div></section>
+{% endblock %}

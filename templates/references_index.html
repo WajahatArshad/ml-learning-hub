@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero"><div class="shell">
+  <p class="eyebrow">Knowledge base</p><h1>Reference notes</h1>
+  <p class="lead">Roadmaps, glossaries, checklists, formulas, and reusable revision material.</p>
+</div></section>
+<section class="section"><div class="shell"><div class="reference-grid">
+{% for reference in references %}
+  <article class="reference-card panel">
+    <span class="reference-category">{{ reference.category }}</span>
+    <h2><a href="{{ url_for(reference.output_path) }}">{{ reference.title }}</a></h2>
+    <p>{{ reference.description }}</p>
+    <div class="tag-row">{% for tag in reference.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</div>
+    <a class="text-link" href="{{ url_for(reference.output_path) }}">Open reference →</a>
+  </article>
+{% endfor %}
+</div></div></section>
+{% endblock %}

@@ -1,0 +1,36 @@
+{
+  "site_name": "ML Learning Hub",
+  "tagline": "Learn playlist by playlist, one video at a time.",
+  "description": "A personal AI and machine-learning knowledge base with playlists, lecture notes, revision points, references, and progress tracking.",
+  "author": "Your Name",
+  "default_theme": "system",
+  "output_directory": "docs",
+  "content_directory": "content",
+  "show_upcoming_playlists": true,
+  "upcoming_playlists": [
+    {
+      "order": 2,
+      "title": "NumPy",
+      "slug": "numpy",
+      "description": "Arrays, shapes, indexing, broadcasting, and numerical computing."
+    },
+    {
+      "order": 3,
+      "title": "Pandas",
+      "slug": "pandas",
+      "description": "DataFrames, cleaning, grouping, filtering, and data transformation."
+    },
+    {
+      "order": 4,
+      "title": "Mathematics for Machine Learning",
+      "slug": "maths-for-machine-learning",
+      "description": "Linear algebra, probability, statistics, and gradient descent."
+    },
+    {
+      "order": 5,
+      "title": "100 Days of Machine Learning",
+      "slug": "100-days-of-machine-learning",
+      "description": "Core algorithms, evaluation, preprocessing, and projects."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="article-shell"><div class="shell article-layout">
+  <article class="article-card panel">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{ url_for('index.html') }}">Home</a><span>›</span>
+      <a href="{{ url_for(playlist.output_path) }}">{{ playlist.title }}</a><span>›</span>
+      <span>Video {{ "%02d" | format(video.video_number) }}</span>
+    </nav>
+
+    <header class="article-header">
+      <p class="eyebrow">Video {{ "%02d" | format(video.video_number) }} · {{ playlist.title }}</p>
+      <h1>{{ video.title }}</h1><p class="lead">{{ video.description }}</p>
+      <div class="article-meta">
+        <label class="completion-control prominent"><input type="checkbox" data-progress-key="{{ video.progress_key }}"><span>Mark as completed</span></label>
+        {% if video.youtube_url %}<a class="button button-secondary" href="{{ video.youtube_url }}" target="_blank" rel="noopener">Watch source video</a>{% endif %}
+      </div>
+      <div class="tag-row">{% for tag in video.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</div>
+    </header>
+
+    <div class="prose">{{ video.html | safe }}</div>
+
+    <nav class="lesson-navigation" aria-label="Lesson navigation">
+      {% if previous_video %}
+      <a href="{{ url_for(previous_video.output_path) }}"><small>Previous</small><strong>← {{ previous_video.title }}</strong></a>
+      {% else %}
+      <a href="{{ url_for(playlist.output_path) }}"><small>Playlist</small><strong>← All videos</strong></a>
+      {% endif %}
+      {% if next_video %}
+      <a class="next" href="{{ url_for(next_video.output_path) }}"><small>Next</small><strong>{{ next_video.title }} →</strong></a>
+      {% else %}
+      <a class="next" href="{{ url_for('playlists/index.html') }}"><small>Continue</small><strong>All playlists →</strong></a>
+      {% endif %}
+    </nav>
+  </article>
+
+  <aside class="article-sidebar">
+    <div class="panel sidebar-panel"><p class="eyebrow">On this page</p><nav class="toc">{{ video.toc | safe }}</nav></div>
+    <div class="panel sidebar-panel">
+      <p class="eyebrow">Playlist progress</p>
+      <div data-playlist-progress data-progress-keys='{{ playlist.progress_keys | tojson }}'>
+        <strong class="sidebar-progress" data-progress-percent>0%</strong>
+        <p data-progress-label>0 / {{ playlist.videos | length }} completed</p>
+        <div class="progress-track"><div class="progress-fill" data-progress-fill></div></div>
+      </div>
+    </div>
+  </aside>
+</div></section>
+{% endblock %}

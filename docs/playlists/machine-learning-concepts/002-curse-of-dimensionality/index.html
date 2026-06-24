@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="[&#39;Learn why too many features create sparse data&#39;, &#39;higher computational cost&#39;, &#39;and weaker model performance.&#39;]">
+  <meta name="color-scheme" content="light dark">
+  <title>Curse of Dimensionality | ML Learning Hub</title>
+  <link rel="stylesheet" href="../../../assets/css/styles.css">
+  <script src="../../../assets/js/app.js" defer></script>
+</head>
+<body>
+  <div class="reading-progress" data-reading-progress aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../../../index.html">
+        <span class="brand-mark">ML</span>
+        <span>
+          <strong>ML Learning Hub</strong>
+          <small>Personal learning system</small>
+        </span>
+      </a>
+
+      <button class="mobile-menu-button icon-button" type="button" data-mobile-menu aria-label="Open navigation">☰</button>
+
+      <nav class="main-nav" data-main-nav aria-label="Main navigation">
+        <a href="../../../index.html" >Home</a>
+        <a href="../../index.html" aria-current="page">Playlists</a>
+        <a href="../../../references/index.html" >References</a>
+        <a href="../../../search/index.html" >Search</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="icon-button" href="../../../search/index.html" aria-label="Search notes">⌕</a>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle theme">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main><section class="article-shell"><div class="shell article-layout">
+  <article class="article-card panel">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../index.html">Home</a><span>›</span>
+      <a href="../index.html">Machine Learning Concepts</a><span>›</span>
+      <span>Video 02</span>
+    </nav>
+
+    <header class="article-header">
+      <p class="eyebrow">Video 02 · Machine Learning Concepts</p>
+      <h1>Curse of Dimensionality</h1><p class="lead">[&#39;Learn why too many features create sparse data&#39;, &#39;higher computational cost&#39;, &#39;and weaker model performance.&#39;]</p>
+      <div class="article-meta">
+        <label class="completion-control prominent"><input type="checkbox" data-progress-key="playlist:machine-learning-concepts:video:002"><span>Mark as completed</span></label>
+      </div>
+      <div class="tag-row"><span class="tag">Features</span><span class="tag">Sparsity</span><span class="tag">PCA</span><span class="tag">LDA</span><span class="tag">t-SNE</span><span class="tag">Feature selection</span></div>
+    </header>
+
+    <div class="prose"><p>In machine learning, input columns are called <strong>features</strong>. Adding useful features can help, but adding too many irrelevant or redundant features can reduce performance and increase computation.</p>
+<blockquote>
+<p><strong>Main idea:</strong> As the number of dimensions grows, the available data becomes sparse and much more data is required to represent the space well.</p>
+</blockquote>
+<h2 id="what-is-a-dimension">What is a dimension?</h2>
+<p>Each input feature can be treated as one dimension:</p>
+<ul>
+<li>One feature: points lie on an <strong>x-axis</strong>.</li>
+<li>Two features: points lie on an <strong>x–y plane</strong>.</li>
+<li>Three features: points lie in <strong>x–y–z space</strong>.</li>
+<li>Hundreds of features follow the same idea, although humans cannot visualize them directly.</li>
+</ul>
+<h2 id="what-is-sparsity">What is sparsity?</h2>
+<p>Sparsity means that data points occupy only a tiny part of the available feature space. As dimensions increase, the size of that space grows very quickly while the number of observations may remain unchanged.</p>
+<pre><code class="language-text">More dimensions + same number of samples = lower data density
+</code></pre>
+<p>Distance-based algorithms can struggle because points may all appear far apart and the difference between “near” and “far” becomes less informative.</p>
+<h2 id="main-problems">Main problems</h2>
+<h3 id="model-performance-may-decrease">Model performance may decrease</h3>
+<p>Irrelevant and noisy features can hide the real signal. The model may fit accidental patterns and generalize poorly.</p>
+<h3 id="computation-increases">Computation increases</h3>
+<p>More features require additional memory, processing time, and model parameters. Both time complexity and space complexity may increase.</p>
+<h3 id="more-training-data-is-required">More training data is required</h3>
+<p>A higher-dimensional space requires many more examples to achieve a similar density of observations.</p>
+<h3 id="visualization-becomes-difficult">Visualization becomes difficult</h3>
+<p>Humans can directly inspect one, two, or three dimensions, but not hundreds of dimensions.</p>
+<h2 id="simple-example">Simple example</h2>
+<p>Suppose a model predicts a patient's appointment attendance:</p>
+<ul>
+<li>Useful features might include previous attendance and appointment lead time.</li>
+<li>An arbitrary identifier or random column may provide no useful signal.</li>
+<li>Adding many weak features can increase noise and overfitting.</li>
+</ul>
+<blockquote>
+<p><strong>Remember:</strong> More features do not automatically mean more information. Feature quality is more important than feature count.</p>
+</blockquote>
+<h2 id="solutions">Solutions</h2>
+<h3 id="feature-selection">Feature selection</h3>
+<p>Keep a subset of the original features and remove irrelevant or redundant ones.</p>
+<ul>
+<li><strong>Forward selection:</strong> start with no features and add useful features.</li>
+<li><strong>Backward elimination:</strong> start with all features and remove weak features.</li>
+<li><strong>Bidirectional selection:</strong> add and remove features during the same process.</li>
+<li><strong>Filter methods:</strong> use statistical scores before model training.</li>
+<li><strong>Embedded methods:</strong> let a model select features during training.</li>
+</ul>
+<h3 id="feature-extraction">Feature extraction</h3>
+<p>Create a smaller set of new features from the original features. The correct term is <strong>feature extraction</strong>, not “feature extension.”</p>
+<table>
+<thead>
+<tr>
+  <th>Technique</th>
+  <th>Main use</th>
+  <th>Important note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>PCA</td>
+  <td>Unsupervised linear dimensionality reduction</td>
+  <td>Preserves directions with high variance</td>
+</tr>
+<tr>
+  <td>LDA</td>
+  <td>Supervised dimensionality reduction</td>
+  <td>Uses class labels to improve separation</td>
+</tr>
+<tr>
+  <td>t-SNE</td>
+  <td>Low-dimensional visualization</td>
+  <td>Mainly for exploration, not a default production preprocessing step</td>
+</tr>
+</tbody>
+</table>
+<h2 id="practical-workflow">Practical workflow</h2>
+<ol>
+<li>Understand what every feature represents.</li>
+<li>Remove obvious identifiers, leakage, and duplicate features.</li>
+<li>Inspect correlation and feature importance carefully.</li>
+<li>Evaluate feature selection with cross-validation.</li>
+<li>Use PCA or another extraction method when appropriate.</li>
+<li>Compare performance, training time, and interpretability.</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Input columns are features or dimensions.</li>
+<li>Higher-dimensional spaces become sparse.</li>
+<li>Too many features can increase overfitting and computational cost.</li>
+<li>Feature selection retains original features.</li>
+<li>Feature extraction creates transformed lower-dimensional features.</li>
+<li>PCA, LDA, and t-SNE serve different purposes.</li>
+</ul>
+<h2 id="quick-revision">Quick revision</h2>
+<h3 id="why-does-data-become-sparse-in-higher-dimensions">Why does data become sparse in higher dimensions?</h3>
+<p>The available feature space grows faster than the number of observations.</p>
+<h3 id="what-is-the-difference-between-feature-selection-and-feature-extraction">What is the difference between feature selection and feature extraction?</h3>
+<p>Selection keeps some original features; extraction creates new lower-dimensional features.</p>
+<h3 id="is-t-sne-normally-the-first-choice-for-production-preprocessing">Is t-SNE normally the first choice for production preprocessing?</h3>
+<p>No. It is primarily a visualization and exploratory technique.</p>
+</div>
+
+    <nav class="lesson-navigation" aria-label="Lesson navigation">
+      <a href="../001-bias-variance/index.html"><small>Previous</small><strong>← Bias–Variance Trade-off</strong></a>
+      <a class="next" href="../../index.html"><small>Continue</small><strong>All playlists →</strong></a>
+    </nav>
+  </article>
+
+  <aside class="article-sidebar">
+    <div class="panel sidebar-panel"><p class="eyebrow">On this page</p><nav class="toc"><ul>
+<li><a href="#what-is-a-dimension">What is a dimension?</a></li>
+<li><a href="#what-is-sparsity">What is sparsity?</a></li>
+<li><a href="#main-problems">Main problems</a></li>
+<ul>
+<li><a href="#model-performance-may-decrease">Model performance may decrease</a></li>
+<li><a href="#computation-increases">Computation increases</a></li>
+<li><a href="#more-training-data-is-required">More training data is required</a></li>
+<li><a href="#visualization-becomes-difficult">Visualization becomes difficult</a></li>
+</ul>
+<li><a href="#simple-example">Simple example</a></li>
+<li><a href="#solutions">Solutions</a></li>
+<ul>
+<li><a href="#feature-selection">Feature selection</a></li>
+<li><a href="#feature-extraction">Feature extraction</a></li>
+</ul>
+<li><a href="#practical-workflow">Practical workflow</a></li>
+<li><a href="#key-takeaways">Key takeaways</a></li>
+<li><a href="#quick-revision">Quick revision</a></li>
+<ul>
+<li><a href="#why-does-data-become-sparse-in-higher-dimensions">Why does data become sparse in higher dimensions?</a></li>
+<li><a href="#what-is-the-difference-between-feature-selection-and-feature-extraction">What is the difference between feature selection and feature extraction?</a></li>
+<li><a href="#is-t-sne-normally-the-first-choice-for-production-preprocessing">Is t-SNE normally the first choice for production preprocessing?</a></li>
+</ul>
+</ul></nav></div>
+    <div class="panel sidebar-panel">
+      <p class="eyebrow">Playlist progress</p>
+      <div data-playlist-progress data-progress-keys='["playlist:machine-learning-concepts:video:001", "playlist:machine-learning-concepts:video:002"]'>
+        <strong class="sidebar-progress" data-progress-percent>0%</strong>
+        <p data-progress-label>0 / 2 completed</p>
+        <div class="progress-track"><div class="progress-fill" data-progress-fill></div></div>
+      </div>
+    </div>
+  </aside>
+</div></section>
+</main>
+
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div>
+        <strong>ML Learning Hub</strong>
+        <p>A personal AI and machine-learning knowledge base with playlists, lecture notes, revision points, references, and progress tracking.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../../index.html">Playlists</a>
+        <a href="../../../references/index.html">References</a>
+        <a href="../../../search/index.html">Search</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

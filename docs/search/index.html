@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search playlists, lecture notes, concepts, and references.">
+  <meta name="color-scheme" content="light dark">
+  <title>Search | ML Learning Hub</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script src="../assets/js/app.js" defer></script>
+</head>
+<body>
+  <div class="reading-progress" data-reading-progress aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">ML</span>
+        <span>
+          <strong>ML Learning Hub</strong>
+          <small>Personal learning system</small>
+        </span>
+      </a>
+
+      <button class="mobile-menu-button icon-button" type="button" data-mobile-menu aria-label="Open navigation">☰</button>
+
+      <nav class="main-nav" data-main-nav aria-label="Main navigation">
+        <a href="../index.html" >Home</a>
+        <a href="../playlists/index.html" >Playlists</a>
+        <a href="../references/index.html" >References</a>
+        <a href="index.html" aria-current="page">Search</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="icon-button" href="index.html" aria-label="Search notes">⌕</a>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle theme">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main><section class="page-hero"><div class="shell">
+  <p class="eyebrow">Find anything</p><h1>Search the learning hub</h1>
+  <p class="lead">Search playlists, lecture notes, concepts, tags, and references.</p>
+  <div class="search-box"><input type="search" data-global-search placeholder="Search bias, NumPy, PCA, roadmap..." autofocus><span>⌕</span></div>
+</div></section>
+<section class="section"><div class="shell">
+  <p class="search-summary" data-search-summary>Start typing to search 5 indexed items.</p>
+  <div class="search-results" data-search-results></div>
+</div></section>
+<script type="application/json" id="search-index">[{"description": "Fundamental ideas that explain model behavior, data limitations, learning quality, and generalization.", "tags": ["Foundations", "Generalization", "Model behavior"], "title": "Machine Learning Concepts", "type": "Playlist", "url": "../playlists/machine-learning-concepts/index.html"}, {"description": ["Understand underfitting", "overfitting", "model complexity", "and generalization."], "tags": ["Bias", "Variance", "Overfitting", "Underfitting", "Generalization"], "title": "Bias\u2013Variance Trade-off", "type": "Video \u00b7 Machine Learning Concepts", "url": "../playlists/machine-learning-concepts/001-bias-variance/index.html"}, {"description": ["Learn why too many features create sparse data", "higher computational cost", "and weaker model performance."], "tags": ["Features", "Sparsity", "PCA", "LDA", "t-SNE", "Feature selection"], "title": "Curse of Dimensionality", "type": "Video \u00b7 Machine Learning Concepts", "url": "../playlists/machine-learning-concepts/002-curse-of-dimensionality/index.html"}, {"description": "The recommended playlist sequence from foundations to advanced agentic AI.", "tags": ["Roadmap", "Machine Learning", "Deep Learning", "MLOps", "Generative AI"], "title": "AI \u0026 Machine Learning Roadmap", "type": "Roadmap", "url": "../references/ai-ml-roadmap/index.html"}, {"description": "Short definitions for common machine-learning terms.", "tags": ["Glossary", "Definitions", "Revision"], "title": "Machine Learning Glossary", "type": "Reference", "url": "../references/glossary/index.html"}]</script>
+</main>
+
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div>
+        <strong>ML Learning Hub</strong>
+        <p>A personal AI and machine-learning knowledge base with playlists, lecture notes, revision points, references, and progress tracking.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../playlists/index.html">Playlists</a>
+        <a href="../references/index.html">References</a>
+        <a href="index.html">Search</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

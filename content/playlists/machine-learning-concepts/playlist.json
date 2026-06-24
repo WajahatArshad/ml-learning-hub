@@ -1,0 +1,15 @@
+{
+  "slug": "machine-learning-concepts",
+  "title": "Machine Learning Concepts",
+  "description": "Fundamental ideas that explain model behavior, data limitations, learning quality, and generalization.",
+  "order": 1,
+  "icon": "ML",
+  "status": "active",
+  "source_name": "CampusX",
+  "source_url": "",
+  "tags": [
+    "Foundations",
+    "Generalization",
+    "Model behavior"
+  ]
+}

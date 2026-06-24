@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero"><div class="shell">
+  <p class="eyebrow">Learning library</p><h1>Playlists</h1>
+  <p class="lead">Each playlist contains ordered video notes, revision points, and saved completion progress.</p>
+</div></section>
+
+<section class="section"><div class="shell"><div class="playlist-grid">
+{% for playlist in playlists %}
+  <article class="playlist-card panel" data-playlist-progress data-progress-keys='{{ playlist.progress_keys | tojson }}'>
+    <div class="playlist-card-top"><span class="playlist-icon">{{ playlist.icon }}</span><span class="status-badge">{{ playlist.status | title }}</span></div>
+    <p class="eyebrow">Playlist {{ "%02d" | format(playlist.order) }}</p>
+    <h2><a href="{{ url_for(playlist.output_path) }}">{{ playlist.title }}</a></h2>
+    <p>{{ playlist.description }}</p>
+    <div class="tag-row">{% for tag in playlist.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</div>
+    <div class="card-progress">
+      <div><strong data-progress-label>0 / {{ playlist.videos | length }} completed</strong><small>{{ playlist.videos | length }} lecture notes</small></div>
+      <span data-progress-percent>0%</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" data-progress-fill></div></div>
+    <a class="button button-primary button-block" href="{{ url_for(playlist.output_path) }}">Open playlist</a>
+  </article>
+{% endfor %}
+</div></div></section>
+{% endblock %}

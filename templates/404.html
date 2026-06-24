@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="empty-page"><div class="shell"><div class="panel empty-state">
+  <span class="empty-code">404</span><h1>Page not found</h1>
+  <p>The requested learning note does not exist or has moved.</p>
+  <a class="button button-primary" href="{{ url_for('index.html') }}">Return home</a>
+</div></div></section>
+{% endblock %}

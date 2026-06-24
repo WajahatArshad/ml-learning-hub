@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero"><div class="shell">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="{{ url_for('index.html') }}">Home</a><span>›</span>
+    <a href="{{ url_for('playlists/index.html') }}">Playlists</a><span>›</span><span>{{ playlist.title }}</span>
+  </nav>
+  <div class="playlist-hero-grid">
+    <div>
+      <p class="eyebrow">Playlist {{ "%02d" | format(playlist.order) }}</p>
+      <h1>{{ playlist.title }}</h1><p class="lead">{{ playlist.description }}</p>
+      <div class="tag-row">{% for tag in playlist.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</div>
+    </div>
+    <aside class="playlist-summary panel" data-playlist-progress data-progress-keys='{{ playlist.progress_keys | tojson }}'>
+      <span class="playlist-icon large">{{ playlist.icon }}</span><strong data-progress-percent>0%</strong>
+      <span data-progress-label>0 / {{ playlist.videos | length }} completed</span>
+      <div class="progress-track"><div class="progress-fill" data-progress-fill></div></div>
+    </aside>
+  </div>
+</div></section>
+
+<section class="section"><div class="shell">
+  <div class="section-heading"><div><p class="eyebrow">Video notes</p><h2>{{ playlist.videos | length }} lectures</h2></div></div>
+  <div class="video-list">
+  {% for video in playlist.videos %}
+    <article class="video-row panel">
+      <div class="video-number">{{ "%02d" | format(video.video_number) }}</div>
+      <div class="video-copy">
+        <h3><a href="{{ url_for(video.output_path) }}">{{ video.title }}</a></h3>
+        <p>{{ video.description }}</p>
+        <div class="tag-row">{% for tag in video.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</div>
+      </div>
+      <div class="video-actions">
+        <label class="completion-control"><input type="checkbox" data-progress-key="{{ video.progress_key }}"><span>Completed</span></label>
+        <a class="button button-primary" href="{{ url_for(video.output_path) }}">Read notes</a>
+      </div>
+    </article>
+  {% endfor %}
+  </div>
+</div></section>
+{% endblock %}
